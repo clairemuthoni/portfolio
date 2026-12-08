@@ -12,6 +12,7 @@
   --page: #fcf3f5;
   --blush: #f2cfd7;
   --rose: #dd9dad;
+  --wine: #a6536d; /* halfway between rose and burgundy */
   --burgundy: #6a0f2f;
   --burgundy-deep: #560a25;
   --ink: #35091a;
@@ -468,6 +469,13 @@ main:focus, section:focus, footer:focus { outline: none; }
   /* Pointing at the file lifts the next sheet a little */
   .js .file.in:has(.file-turn:hover) .case[data-place="inside"] { transform: translateY(calc(100% - 28px)); transition-duration: 250ms; }
 }
+
+/* Letters of "Claire" change colour near the cursor (script.js sets data-near).
+   Quick to change, slow to return, so moving the mouse leaves a short trail. */
+
+.hero h1 .letter { transition: color 700ms ease; }
+.hero h1 .letter[data-near="1"] { color: var(--wine); transition-duration: 200ms; }
+.hero h1 .letter[data-near="0"] { color: var(--rose); transition-duration: 200ms; }
 
 /* Motion */
 

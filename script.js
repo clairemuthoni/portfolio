@@ -3,6 +3,50 @@ const bar = document.querySelector('.bar');
 const nav = document.querySelector('#nav');
 const menuButton = document.querySelector('.menu-button');
 
+/* Landing: letters of the name change colour near the cursor */
+
+const hero = document.querySelector('.hero');
+const heroName = hero.querySelector('h1');
+const nameText = heroName.textContent;
+
+// Screen readers get the whole word; the separate letters are only for show.
+const spoken = document.createElement('span');
+spoken.className = 'sr-only';
+spoken.textContent = nameText;
+const shown = document.createElement('span');
+shown.ariaHidden = 'true';
+const letters = [...nameText].map((char) => {
+  const letter = document.createElement('span');
+  letter.className = 'letter';
+  letter.textContent = char;
+  return letter;
+});
+shown.append(...letters);
+heroName.replaceChildren(spoken, shown);
+
+function colourLetters(active) {
+  letters.forEach((letter, i) => {
+    const distance = Math.abs(i - active);
+    if (distance <= 1) letter.dataset.near = distance;
+    else delete letter.dataset.near;
+  });
+}
+
+hero.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const right = letters.at(-1).getBoundingClientRect().right;
+  if (e.clientX <= right) {
+    // Over the name's side of the page: the letter under or nearest the cursor.
+    const next = letters.findIndex((letter) => e.clientX <= letter.getBoundingClientRect().right);
+    colourLetters(next);
+  } else {
+    // Over the photo and introduction: the colour travels back through the name.
+    const across = (e.clientX - right) / (hero.getBoundingClientRect().right - right);
+    colourLetters(Math.max(0, letters.length - 1 - Math.floor(across * letters.length)));
+  }
+});
+hero.addEventListener('pointerleave', () => colourLetters(-Infinity));
+
 /* Menu (small screens) */
 
 function setMenu(open) {
