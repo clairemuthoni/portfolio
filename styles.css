@@ -162,18 +162,9 @@ main:focus, section:focus, footer:focus { outline: none; }
   font-size: 0.9375rem;
   color: var(--burgundy);
 }
-.photo-letter {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: min(68rem, 100cqh, 150cqw);
-  font-weight: 900;
-  font-stretch: 75%;
-  line-height: 1;
-  color: var(--rose);
-}
-.hero-photo, .about-photo { container-type: size; }
+/* Keep the face in view however the box is shaped */
+.hero-photo img { object-position: 50% 25%; }
+.about-photo img { object-position: 50% 4%; }
 .mock { position: absolute; inset: 0; width: 100%; height: 100%; }
 .m1 { fill: var(--page); }
 .m2 { fill: var(--blush); }
@@ -423,7 +414,6 @@ main:focus, section:focus, footer:focus { outline: none; }
 }
 .cv .title { grid-column: 1 / -1; padding-inline: var(--gutter); }
 .cv-photo { min-height: 34rem; border-radius: 0 var(--radius) var(--radius) 0; }
-.cv-photo img { object-position: top; }
 .cv-detail { align-self: center; padding: 0 var(--gutter) 0 clamp(2rem, 5vw, 5rem); }
 .cv dl > div { padding-block: 1.75rem; border-bottom: 1px solid var(--rule); }
 .cv dl > div:first-child { padding-top: 0; }

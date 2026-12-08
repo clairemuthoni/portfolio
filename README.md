@@ -10,10 +10,10 @@ A one-page site in plain HTML, CSS and JavaScript. There is nothing to install o
 
 | File | Shows in | Suggested size |
 | --- | --- | --- |
-| `images/portrait.jpg` | Landing | 1200 × 1600, portrait |
+| `images/Profile-Image.jpeg` | Landing | 1200 × 1600, portrait |
 | `images/case-1.jpg` (PPAK), `images/case-2.jpg` (GlobalHunt) | Case studies | 1800 × 1000, main content in the middle (edges may be cropped) |
-| `images/about.jpg` | About me | 1600 × 1600 |
-| `images/cv-preview.jpg` | My CV | 1200 × 1500, top of the CV |
+| `images/me-working.jpeg` | About me | 1600 × 1600 |
+| `images/coding-background.jpg` | My CV | 1600 × 1100 |
 | `cv/claire-muthoni-cv.pdf` | Both CV buttons | currently a placeholder PDF |
 
 To add or remove a case study, copy or delete an `<article class="case">` block. The buttons and the "1 of 2" count update themselves.
