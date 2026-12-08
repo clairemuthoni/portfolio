@@ -4,10 +4,7 @@ A one-page site in plain HTML, CSS and JavaScript. There is nothing to install o
 
 ## Before you publish
 
-**Text.** Search `index.html` for `[` to find every placeholder: about me, email, phone, location. Also replace:
-
-- `you@example.com` (4 places: the visible address and three `mailto:` links)
-- `tel:+000000000000`
+**Text.** Search `index.html` for `[` to find every placeholder: about me and location.
 
 **Files.** Save each file under this exact name and it replaces its placeholder:
 
