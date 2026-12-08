@@ -4,7 +4,7 @@ A one-page site in plain HTML, CSS and JavaScript. There is nothing to install o
 
 ## Before you publish
 
-**Text.** Search `index.html` for `[` to find every placeholder: about me and location.
+**Text.** Search `index.html` for `[` to find every placeholder: the about me text and image captions.
 
 **Files.** Save each file under this exact name and it replaces its placeholder:
 
