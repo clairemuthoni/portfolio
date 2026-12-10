@@ -724,8 +724,12 @@ main:focus, section:focus, footer:focus { outline: none; }
   .phase svg { flex: 1 1 0; height: 0; }
   .phase h3 { margin-top: 0.5rem; font-size: clamp(1.25rem, 3svh, 1.75rem); }
 
-  .about { min-height: var(--screen); padding-block: var(--section); }
-  .about-text .title { margin-bottom: clamp(1rem, 3.5svh, 2rem); }
+  /* The whole story fits on one screen: a wider text column and type that follows the screen height */
+  .about { min-height: var(--screen); padding-block: var(--section); grid-template-columns: 58fr 42fr; }
+  .about-text { padding-right: clamp(2rem, 4vw, 4rem); }
+  .about-text .title { max-width: none; margin-bottom: clamp(1rem, 3.5svh, 2rem); }
+  .about-text p { max-width: 64ch; font-size: clamp(0.9375rem, 2.1svh, 1.1875rem); line-height: 1.5; }
+  .about-text p + p { margin-top: 0.75em; }
   .about-photo { align-self: stretch; min-height: calc(var(--screen) - 2 * var(--section)); }
 
   .cv { min-height: var(--screen); grid-template-rows: auto 1fr; row-gap: clamp(1rem, 4svh, 2.5rem); padding-block: var(--section); }
