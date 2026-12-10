@@ -390,6 +390,20 @@ main:focus, section:focus, footer:focus { outline: none; }
 .phase-design .p-cursor { stroke: var(--burgundy); stroke-width: 3; stroke-linejoin: round; }
 .phase-deploy .p-a { fill: var(--burgundy); }
 
+/* Each card's scene plays in turn; the bar shows how far along it is */
+.phase-timer { display: none; }
+.js .phase-timer {
+  display: block;
+  position: relative;
+  height: 3px;
+  margin-top: 0.75rem;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.js .phase-timer::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.18; }
+.js .phase-timer span { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
+.phase svg * { transform-box: fill-box; transform-origin: center; }
+
 /* About */
 
 .about {
@@ -402,7 +416,8 @@ main:focus, section:focus, footer:focus { outline: none; }
 .about-text .title { max-width: 5em; margin-bottom: 2rem; }
 .about-text p { max-width: 46ch; }
 .about-text p + p { margin-top: 1em; }
-.about-photo { aspect-ratio: 1; max-height: 52rem; width: 100%; border-radius: var(--radius) 0 0 var(--radius); }
+/* The photo runs the whole length of the text beside it */
+.about-photo { align-self: stretch; min-height: 32rem; width: 100%; border-radius: var(--radius) 0 0 var(--radius); }
 
 /* CV */
 
@@ -488,7 +503,55 @@ main:focus, section:focus, footer:focus { outline: none; }
     transition: transform 600ms var(--ease-out) var(--d, 0ms), opacity 300ms ease var(--d, 0ms);
   }
   .js .in .piece { opacity: 1; transform: none; }
+
+  /* Approach scenes: one card plays at a time (script.js passes the turn on) */
+  .phase { --play: 3.6s; }
+  .phase-design { --play: 4s; }
+  .playing .phase-timer span { animation: timer var(--play) linear forwards; }
+  .phases.paused * { animation-play-state: paused !important; }
+
+  /* Meetup: one bubble speaks, the other answers, then types */
+  .playing .m-ask { animation: ask var(--play) var(--ease-in-out); }
+  .playing .m-reply { animation: reply var(--play) var(--ease-in-out); }
+  .playing .m-dot { animation: typing 900ms ease-in-out calc(1.5s + var(--i, 0) * 120ms) 2; }
+
+  /* Design: the cursor clicks a panel, it changes, then the next */
+  .playing .d-cursor { animation: point var(--play) var(--ease-in-out); }
+  .playing .d-left { transform-origin: top; animation: shrink-y var(--play) var(--ease-in-out); }
+  .playing .d-right { transform-origin: left; animation: shrink-x var(--play) var(--ease-in-out); }
+
+  /* Build: the blocks lift away and stack again, bottom first */
+  .playing .b-block { animation: restack 3s var(--ease-in-out) calc(var(--i, 0) * 180ms) both; }
+
+  /* Deploy: the arrow launches, the bar fills, the light blinks */
+  .playing .dp-arrow { animation: launch var(--play) var(--ease-in-out); }
+  .playing .dp-line { stroke-dasharray: 72; animation: fill-line var(--play) var(--ease-out); }
+  .playing .dp-dot { animation: blink var(--play) var(--ease-out); }
 }
+@keyframes timer { to { transform: scaleX(1); } }
+@keyframes ask { 0%, 26%, 100% { transform: none; } 12% { transform: translateY(-8px) rotate(-3deg); } }
+@keyframes reply { 0%, 30%, 56%, 100% { transform: none; } 42% { transform: translateY(-8px) rotate(3deg); } }
+@keyframes typing { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-7px); } }
+@keyframes point {
+  0%, 82%, 100% { transform: none; }
+  20%, 28% { transform: translate(-184px, -28px); }
+  24% { transform: translate(-184px, -28px) scale(0.8); }
+  50%, 58% { transform: translate(-44px, -8px); }
+  54% { transform: translate(-44px, -8px) scale(0.8); }
+}
+@keyframes shrink-y { 0%, 24%, 92%, 100% { transform: none; } 34%, 80% { transform: scaleY(0.55); } }
+@keyframes shrink-x { 0%, 54%, 92%, 100% { transform: none; } 64%, 80% { transform: scaleX(0.7); } }
+@keyframes restack {
+  0%, 55%, 100% { transform: none; opacity: 1; }
+  12%, 38% { transform: translateY(-36px); opacity: 0; }
+}
+@keyframes launch {
+  0%, 50%, 100% { transform: none; opacity: 1; }
+  28% { transform: translateY(-70px); opacity: 0; }
+  29% { transform: translateY(24px); opacity: 0; }
+}
+@keyframes fill-line { 0%, 25% { stroke-dashoffset: 72; } 70%, 100% { stroke-dashoffset: 0; } }
+@keyframes blink { 0%, 68%, 86%, 100% { transform: none; } 76% { transform: scale(1.7); } }
 @keyframes rise { from { opacity: 0; transform: translateY(var(--rise)); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes uncover { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
@@ -499,6 +562,7 @@ main:focus, section:focus, footer:focus { outline: none; }
   .js .case { transition: opacity 200ms ease; }
   .js .case[data-place] { transform: none; }
   .js .case[data-place="inside"] { opacity: 0; }
+  .js .phase-timer { display: none; }
 }
 
 /* Tablet and phone */
@@ -577,7 +641,7 @@ main:focus, section:focus, footer:focus { outline: none; }
 
   .about { grid-template-columns: 1fr; row-gap: 2.5rem; }
   .about-text { padding-right: var(--gutter); }
-  .about-photo { width: auto; aspect-ratio: 4 / 3; margin-left: var(--gutter); }
+  .about-photo { width: auto; min-height: 0; aspect-ratio: 4 / 3; margin-left: var(--gutter); }
 
   .cv { grid-template-columns: 1fr; }
   .cv-photo { min-height: 0; aspect-ratio: 2; margin-right: var(--gutter); }
@@ -662,7 +726,7 @@ main:focus, section:focus, footer:focus { outline: none; }
 
   .about { min-height: var(--screen); padding-block: var(--section); }
   .about-text .title { margin-bottom: clamp(1rem, 3.5svh, 2rem); }
-  .about-photo { aspect-ratio: auto; max-height: none; height: calc(var(--screen) - 2 * var(--section)); }
+  .about-photo { align-self: stretch; min-height: calc(var(--screen) - 2 * var(--section)); }
 
   .cv { min-height: var(--screen); grid-template-rows: auto 1fr; row-gap: clamp(1rem, 4svh, 2.5rem); padding-block: var(--section); }
   .cv-photo { min-height: 0; }

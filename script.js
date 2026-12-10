@@ -185,3 +185,36 @@ const seen = new IntersectionObserver((entries) => {
   }
 }, { threshold: 0.25 });
 document.querySelectorAll('[data-reveal]').forEach((el) => seen.observe(el));
+
+/* Approach: the phase scenes take turns, one card at a time, while the section is on screen */
+
+const phaseList = document.querySelector('.phases');
+const phases = [...phaseList.querySelectorAll('.phase')];
+let playing = -1;
+
+function playPhase(i) {
+  if (playing >= 0) phases[playing].classList.remove('playing');
+  playing = i;
+  phases[i].classList.add('playing');
+}
+
+phases.forEach((phase, i) => {
+  // The progress bar ends with its scene, so it passes the turn on.
+  phase.querySelector('.phase-timer span').addEventListener('animationend', () => {
+    if (playing === i) playPhase((i + 1) % phases.length);
+  });
+});
+
+let phasesOnScreen = false;
+function updatePhases() {
+  const run = phasesOnScreen && !document.hidden && !reduceMotion.matches;
+  phaseList.classList.toggle('paused', !run);
+  // Start after the cards have finished appearing.
+  if (run && playing < 0) setTimeout(() => { if (playing < 0) playPhase(0); }, 900);
+}
+new IntersectionObserver(([entry]) => {
+  phasesOnScreen = entry.isIntersecting;
+  updatePhases();
+}, { threshold: 0.3 }).observe(phaseList);
+document.addEventListener('visibilitychange', updatePhases);
+reduceMotion.addEventListener('change', updatePhases);

@@ -148,45 +148,49 @@
     <!-- My approach -->
     <section class="approach" id="approach" aria-labelledby="approach-title">
       <div class="approach-head">
-        <h2 class="title" id="approach-title">Lean development</h2>
+        <h2 class="title" id="approach-title">How I work</h2>
         <p>Building in small steps, with only what you need. You’re consulted at each phase.</p>
       </div>
       <ol class="phases">
         <li class="phase phase-meetup" data-reveal>
           <svg viewBox="0 0 240 180" aria-hidden="true">
-            <path class="p-a piece" style="--x:-14px;--y:8px" d="M42 34h92a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14H74l-20 18v-18H42a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14z"/>
-            <path class="p-b piece" style="--x:14px;--y:8px;--d:110ms" d="M116 78h82a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14h-10v18l-20-18h-52a14 14 0 0 1-14-14V92a14 14 0 0 1 14-14z"/>
-            <g class="p-c piece" style="--x:0px;--y:0px;--d:200ms"><circle cx="136" cy="110" r="5"/><circle cx="157" cy="110" r="5"/><circle cx="178" cy="110" r="5"/></g>
+            <path class="p-a piece m-ask" style="--x:-14px;--y:8px" d="M42 34h92a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14H74l-20 18v-18H42a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14z"/>
+            <path class="p-b piece m-reply" style="--x:14px;--y:8px;--d:110ms" d="M116 78h82a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14h-10v18l-20-18h-52a14 14 0 0 1-14-14V92a14 14 0 0 1 14-14z"/>
+            <g class="p-c piece" style="--x:0px;--y:0px;--d:200ms"><circle class="m-dot" cx="136" cy="110" r="5"/><circle class="m-dot" style="--i:1" cx="157" cy="110" r="5"/><circle class="m-dot" style="--i:2" cx="178" cy="110" r="5"/></g>
           </svg>
           <h3>Meetup</h3>
+          <span class="phase-timer" aria-hidden="true"><span></span></span>
         </li>
         <li class="phase phase-design" data-reveal>
           <svg viewBox="0 0 480 180" aria-hidden="true">
             <rect class="p-line" x="90" y="20" width="300" height="140" rx="10"/>
-            <rect class="p-b piece" style="--x:-30px;--y:14px" x="108" y="38" width="120" height="104" rx="6"/>
+            <rect class="p-b piece d-left" style="--x:-30px;--y:14px" x="108" y="38" width="120" height="104" rx="6"/>
             <rect class="p-a piece" style="--x:26px;--y:-12px;--d:90ms" x="244" y="38" width="128" height="30" rx="6"/>
-            <rect class="p-a piece" style="--x:34px;--y:10px;--d:160ms" x="244" y="80" width="128" height="62" rx="6"/>
-            <path class="p-c p-cursor piece" style="--x:40px;--y:24px;--d:210ms" d="m352 118 34 13-14 6-6 15z"/>
+            <rect class="p-a piece d-right" style="--x:34px;--y:10px;--d:160ms" x="244" y="80" width="128" height="62" rx="6"/>
+            <path class="p-c p-cursor piece d-cursor" style="--x:40px;--y:24px;--d:210ms" d="m352 118 34 13-14 6-6 15z"/>
           </svg>
           <h3>Design</h3>
+          <span class="phase-timer" aria-hidden="true"><span></span></span>
         </li>
         <li class="phase phase-build" data-reveal>
           <svg viewBox="0 0 480 180" aria-hidden="true">
-            <rect class="p-b piece" style="--x:0px;--y:-18px" x="110" y="118" width="260" height="38" rx="6"/>
-            <rect class="p-a piece" style="--x:0px;--y:-26px;--d:100ms" x="110" y="72" width="124" height="38" rx="6"/>
-            <rect class="p-c piece" style="--x:0px;--y:-30px;--d:170ms" x="242" y="72" width="128" height="38" rx="6"/>
-            <rect class="p-b piece" style="--x:0px;--y:-34px;--d:220ms" x="172" y="26" width="132" height="38" rx="6"/>
+            <rect class="p-b piece b-block" style="--x:0px;--y:-18px" x="110" y="118" width="260" height="38" rx="6"/>
+            <rect class="p-a piece b-block" style="--x:0px;--y:-26px;--d:100ms;--i:1" x="110" y="72" width="124" height="38" rx="6"/>
+            <rect class="p-c piece b-block" style="--x:0px;--y:-30px;--d:170ms;--i:2" x="242" y="72" width="128" height="38" rx="6"/>
+            <rect class="p-b piece b-block" style="--x:0px;--y:-34px;--d:220ms;--i:3" x="172" y="26" width="132" height="38" rx="6"/>
           </svg>
           <h3>Build</h3>
+          <span class="phase-timer" aria-hidden="true"><span></span></span>
         </li>
         <li class="phase phase-deploy" data-reveal>
           <svg viewBox="0 0 240 180" aria-hidden="true">
             <rect class="p-b" x="48" y="104" width="144" height="50" rx="10"/>
-            <circle class="p-a" cx="72" cy="129" r="6"/>
-            <path class="p-d" d="M96 129h72"/>
-            <path class="p-c piece" style="--x:0px;--y:34px;--d:60ms" d="m120 18 34 36h-20v36h-28V54H86z"/>
+            <circle class="p-a dp-dot" cx="72" cy="129" r="6"/>
+            <path class="p-d dp-line" d="M96 129h72"/>
+            <path class="p-c piece dp-arrow" style="--x:0px;--y:34px;--d:60ms" d="m120 18 34 36h-20v36h-28V54H86z"/>
           </svg>
           <h3>Deploy</h3>
+          <span class="phase-timer" aria-hidden="true"><span></span></span>
         </li>
       </ol>
     </section>
